@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home page</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+
+<body class="bg-zinc-900">
+
+  <div class="ml-20 mt-8 mb-3"><a class="text-blue-500 font-bold" href="/">Back</a></div>
+ <div class="flex flex-wrap justify-start gap-3 p-2">
+  
+
+   <% users.forEach((u)=>{ %>
+         
+<!-- Card -->
+  <div class="w-65 bg-zinc-700 rounded-lg shadow-md p-2 ml-2">
+     <div class="bg-zinc-700 rounded-lg shadow-md ">
+    <div class="bg-zinc-500 object-center rounded-md mb-2">
+      <img class="object-center h-64 w-65" src=<%= u.image %>
+        class="w-full h-58 object-center rounded-md" />
+    </div>
+    <h2 class="text-base font-bold text-white"><%= u.name %></h2>
+    <p class="text-sm font-bold text-blue-300 mb-3"><%= u.email %></p>
+    <div class="flex gap-2">
+     <a href="/edit/<%= u._id %>" class="flex-1 px-3 py-1.5 text-sm bg-yellow-300 text-black font-bold  rounded-md"> Edit</a>
+      <a href="/delete/<%= u._id %>" class="flex-1 px-3 py-1.5 text-sm bg-red-500 text-black font-bold rounded-md">Delete</a>
+    </div>
+  </div>
+  </div> 
+   <% }) %>
+
+
+  </div>
+  </div> 
+  
+</div>
+
+</body>
+
+</html>
